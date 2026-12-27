@@ -1145,7 +1145,22 @@ if(isAdmin){
     toast('Очищено',{label:'Вернуть',fn:function(){saveRecs(snap);renderAdmin()}});
   });
 }
-if(SUBMIT_URL)flushOutbox(true);
+function restoreLast(){
+  var a=allRecs().filter(function(r){return !r.demo});
+  if(!a.length)return;
+  a.sort(function(x,y){return y.ts-x.ts});
+  var r=a[0];
+  editId=r.id; lastRec=r;
+  $('#fNames').value=r.names||'';
+  $('#fContact').value=r.contact||'';
+  $('#fComment').value=r.comment||'';
+  setRadio('attend',r.attend);
+  if(r.ceremony!=='—')setRadio('ceremony',r.ceremony);
+  if(r.transfer!=='—')setRadio('transfer',r.transfer);
+  submitBtn.textContent='Обновить ответ';
+}
+restoreLast();
+  if(SUBMIT_URL)flushOutbox(true);
 })();
 </script>
 </body>
